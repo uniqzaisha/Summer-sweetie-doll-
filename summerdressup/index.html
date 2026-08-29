@@ -1,0 +1,206 @@
+<!DOCTYPE html><html><head><title>Summer dressup</title><meta http-equiv="content-type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui=1"><meta charset="UTF-8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content=""><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon64.png"><link rel="apple-touch-icon" sizes="180x180" href="icon180.png"><link rel="icon" type="image/png" sizes="32x32" href="icon32.png"><link rel="icon" type="image/png" sizes="16x16" href="icon16.png"><style>html,body {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  overflow:hidden;
+  font-family: Verdana;
+}
+.noselect {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+#canvaswrapper {
+  text-align: center ;
+}
+</style><style>@font-face { font-family: "BitCell" ; src: url("fonts/BitCell.ttf") format("truetype"); }</style><script>window.fonts = ["BitCell"]</script></head><body class="noselect custom-cursor" oncontextmenu="return false;"><div id="canvaswrapper"></div><script type="text/javascript">var resources = {"images":[{"file":"brownbraids.png","version":28,"size":132439,"properties":{"frames":1,"fps":5}},{"file":"brownshirt.png","version":72,"size":14363,"properties":{"frames":1,"fps":5}},{"file":"buttonshirt.png","version":21,"size":43539,"properties":{"frames":1,"fps":5}},{"file":"darkskinmodel.png","version":306,"size":26219,"properties":{"frames":1,"fps":5}},{"file":"icon.png","version":32,"size":276,"properties":{"frames":1,"fps":5}},{"file":"lightskinmodel.png","version":11,"size":100161,"properties":{"frames":1,"fps":5}},{"file":"offshoulder.png","version":8,"size":27198,"properties":{"frames":1,"fps":5}},{"file":"pants1.png","version":28,"size":41312,"properties":{"frames":1,"fps":5}},{"file":"pants2.png","version":5,"size":22551,"properties":{"frames":1,"fps":5}},{"file":"pigtails.png","version":55,"size":72557,"properties":{"frames":1,"fps":5}},{"file":"shirt4.png","version":11,"size":51825,"properties":{"frames":1,"fps":5}},{"file":"shoes1.png","version":9,"size":22234,"properties":{"frames":1,"fps":5}},{"file":"shoes2.png","version":3,"size":25054,"properties":{"frames":1,"fps":5}},{"file":"shoes3.png","version":7,"size":27488,"properties":{"frames":1,"fps":5}},{"file":"shoes4.png","version":4,"size":23466,"properties":{"frames":1,"fps":5}},{"file":"shortblack.png","version":114,"size":72872,"properties":{"frames":1,"fps":5}},{"file":"skirt1.png","version":7,"size":25973,"properties":{"frames":1,"fps":5}},{"file":"skirt2.png","version":6,"size":17868,"properties":{"frames":1,"fps":5}},{"file":"straightblonde.png","version":17,"size":110061,"properties":{"frames":1,"fps":5}},{"file":"tanmodel.png","version":155,"size":35439,"properties":{"frames":1,"fps":5}},{"file":"yellowdress.png","version":17,"size":50202,"properties":{"frames":1,"fps":5}}],"assets":[],"maps":{},"sounds":[],"music":[]};
+var graphics = "M1";
+
+</script><script type="text/javascript">var orientation = 'any' ;
+var aspect = 'free' ;
+var ms_libs = [] ;
+window.skip_service_worker = true;
+window.exported_project = true;
+window.ms_use_server = false ;
+</script><script src="compiler.js"></script><script src="parser.js"></script><script src="processor.js"></script><script src="program.js"></script><script src="routine.js"></script><script src="runner.js"></script><script src="token.js"></script><script src="tokenizer.js"></script><script src="transpiler.js"></script><script src="microengine.js"></script></body><script type="text/javascript">//
+//
+// The game is started with the code below.
+// Once you have received the "started" signal (see below),
+// you can do the following:
+// 1) Inject functions or objects into the global context of the microStudio engine, example:
+//
+//   window.player.setGlobal("special_callback",function(x) { console.info(x) }) ;
+//   // Your microScript code can now call the "special_callback" function
+//
+// 2) Call microScript global functions from your JavaScript code, example:
+//
+//   window.player.call("call_me_from_javascript",[10,1000]) ;
+//   // arguments to the function call are provided as an array
+//
+// 3) Run a microScript code snippet from your JavaScript code, example:
+//
+//   window.player.exec("player.position_x = 50",function(result) { console.log(result) ; }) ;
+//
+
+window.addEventListener("load",function() {
+  window.player = new Player(function(event) {
+    if (event.name == "started") {
+      // signal that the game is started
+    }
+    else if (event.name == "log") {
+      // console.info(event.data) ;
+    }
+  }) ;
+  document.body.focus() ;
+}) ;
+
+</script><script id="code" type="text/x-microscript">
+
+
+// file: source2.ms
+function()
+init = function()
+  // Active dress-up state using updated sprite names
+  gear = object
+    body = "lightskinmodel"
+    hair = "shortblack"
+    top = "brownshirt"
+    bottom = "pants1"
+    shoes = "shoes1"
+  end
+
+  // Palette
+  colors = object
+    bg_base = "rgb(255,218,224)"
+    bg_dots = "rgb(255,238,242)"
+    card = "rgb(255,255,255)"
+    text = "rgb(180,80,110)"
+    btn_active = "rgb(255,235,156)"
+  end
+
+  // Button constructor
+  makeBtn = function(x, y, w, h, label, slot, val)
+    btn = object
+      x = x
+      y = y
+      w = w
+      h = h
+      label = label
+      slot = slot
+      val = val
+    end
+    return btn
+  end
+
+  // Buttons set up for new sprite names
+  btns = []
+
+  // Bodies
+  btns.push(makeBtn(30, 130, 40, 16, "Light", "body", "lightskinmodel"))
+  btns.push(makeBtn(75, 130, 40, 16, "Tan", "body", "tanmodel"))
+  btns.push(makeBtn(120, 130, 40, 16, "Dark", "body", "darkskinmodel"))
+
+  // Hair
+  btns.push(makeBtn(30, 75, 42, 16, "Braid", "hair", "brownbraid"))
+  btns.push(makeBtn(75, 75, 42, 16, "Pigtail", "hair", "pigtails"))
+  btns.push(makeBtn(120, 75, 42, 16, "Blonde", "hair", "straightblonde"))
+  btns.push(makeBtn(165, 75, 42, 16, "Short", "hair", "shortblack"))
+
+  // Tops
+  btns.push(makeBtn(30, 20, 42, 16, "Brown", "top", "brownshirt"))
+  btns.push(makeBtn(75, 20, 42, 16, "Button", "top", "buttonshirt"))
+  btns.push(makeBtn(120, 20, 42, 16, "OffShld", "top", "offshoulder"))
+  btns.push(makeBtn(165, 20, 42, 16, "Shirt4", "top", "Shirt4"))
+
+  // Bottoms
+  btns.push(makeBtn(30, -35, 42, 16, "Pants 1", "bottom", "pants1"))
+  btns.push(makeBtn(75, -35, 42, 16, "Pants 2", "bottom", "pants2"))
+  btns.push(makeBtn(120, -35, 42, 16, "Skirt 1", "bottom", "skirt1"))
+  btns.push(makeBtn(165, -35, 42, 16, "Skirt 2", "bottom", "skirt2"))
+
+  // Shoes
+  btns.push(makeBtn(30, -90, 42, 16, "Shoe 1", "shoes", "shoes1"))
+  btns.push(makeBtn(75, -90, 42, 16, "Shoe 2", "shoes", "shoes2"))
+  btns.push(makeBtn(120, -90, 42, 16, "Shoe 3", "shoes", "shoes3"))
+  btns.push(makeBtn(165, -90, 42, 16, "Shoe 4", "shoes", "shoes4"))
+end
+
+update = function()
+  if touch.press then
+    for b in btns
+      left = b.x - b.w / 2
+      right = b.x + b.w / 2
+      bottom = b.y - b.h / 2
+      top = b.y + b.h / 2
+      
+      if touch.x >= left and touch.x <= right and touch.y >= bottom and touch.y <= top then
+        if b.slot == "body" then gear.body = b.val end
+        if b.slot == "hair" then gear.hair = b.val end
+        if b.slot == "top" then gear.top = b.val end
+        if b.slot == "bottom" then gear.bottom = b.val end
+        if b.slot == "shoes" then gear.shoes = b.val end
+      end
+    end
+  end
+end
+
+draw = function()
+  // Polka Dot Background
+  screen.clear(colors.bg_base)
+  for x = -200 to 200 by 20
+    for y = -200 to 200 by 20
+      screen.fillRound(x, y, 6, 6, colors.bg_dots)
+    end
+  end
+
+  // UI Panel Cards
+  screen.fillRect(-80, 0, 160, 340, colors.card)
+  screen.fillRect(95, 0, 190, 340, colors.card)
+
+  // Section Headers
+  screen.drawText("BODIES", 95, 148, 10, colors.text)
+  screen.drawText("HAIR", 95, 93, 10, colors.text)
+  screen.drawText("TOPS", 95, 38, 10, colors.text)
+  screen.drawText("BOTTOMS", 95, -17, 10, colors.text)
+  screen.drawText("SHOES", 95, -72, 10, colors.text)
+
+  // Render Buttons
+  for b in btns
+    active = false
+    if b.slot == "body" and gear.body == b.val then active = true end
+    if b.slot == "hair" and gear.hair == b.val then active = true end
+    if b.slot == "top" and gear.top == b.val then active = true end
+    if b.slot == "bottom" and gear.bottom == b.val then active = true end
+    if b.slot == "shoes" and gear.shoes == b.val then active = true end
+
+    boxColor = colors.card
+    if active then boxColor = colors.btn_active end
+
+    screen.fillRect(b.x, b.y, b.w, b.h, colors.text)
+    screen.fillRect(b.x, b.y, b.w - 2, b.h - 2, boxColor)
+    screen.drawText(b.label, b.x, b.y, 8, colors.text)
+  end
+
+  // Draw Doll Layers
+  drawDoll()
+end
+
+drawDoll = function()
+  cx = -80
+  cy = -10
+  size = 180
+
+  // Layer order: Body -> Shoes -> Bottom -> Top -> Hair
+  screen.drawSprite(gear.body, cx, cy, size)
+  screen.drawSprite(gear.shoes, cx, cy, size)
+  screen.drawSprite(gear.bottom, cx, cy, size)
+  screen.drawSprite(gear.top, cx, cy, size)
+  screen.drawSprite(gear.hair, cx, cy, size)
+end
+end()
+
+
+</script></html>
